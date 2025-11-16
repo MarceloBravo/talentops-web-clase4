@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas Interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+        <div class="header-top">
+            <h1>📝 Lista de Tareas</h1>
+            <div class="theme-switcher">
+                <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox">
+                <label for="theme-toggle" class="theme-toggle-label"></label>
+            </div>
+        </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number" id="total-tareas">0</span>
+          <span>Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="tareas-completadas">0</span>
+          <span>Completadas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="tareas-pendientes">0</span>
+          <span>Pendientes</span>
+        </div>
+      </div>
+    </header>
+
+    <form class="formulario-agregar">
+      <div class="form-group">
+        <input type="text" id="input-tarea" placeholder="Escribe una nueva tarea..." maxlength="100">
+        <select id="categoria-tarea">
+            <option value="General">General</option>
+            <option value="Trabajo">Trabajo</option>
+            <option value="Personal">Personal</option>
+            <option value="Estudios">Estudios</option>
+        </select>
+        <button type="submit" class="btn btn-primary" id="btn-agregar">Agregar</button>
+      </div>
+      <button type="button" class="btn btn-danger" id="btn-limpiar-completadas" style="display: none;">
+        Limpiar Completadas
+      </button>
+      <div class="acciones-globales">
+        <button type="button" class="btn btn-danger" id="btn-limpiar-completadas" style="display: none;">Limpiar Completadas</button>
+        <button type="button" class="btn" id="export-json">Exportar a JSON</button>
+        <button type="button" class="btn" id="export-csv">Exportar a CSV</button>
+      </div>
+    </form>
+
+    <div class="filtros">
+      <button class="filtro-btn active" data-filtro="todas">Todas</button>
+      <button class="filtro-btn" data-filtro="pendientes">Pendientes</button>
+      <button class="filtro-btn" data-filtro="completadas">Completadas</button>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Buscar tareas...">
+    </div>
+    <div class="lista-tareas" id="lista-tareas">
+        
+      <div class="empty-state">
+        <h3>¡No hay tareas!</h3>
+        <p>Agrega tu primera tarea usando el formulario de arriba.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
